@@ -1,0 +1,37 @@
+seq,app_name,stop_id,feed_name,match_score
+1,Pattabiram Terminal,10437,Pattabiram Terminus,0.89
+2,Avadi Terminal,10430,Avadi Bus Terminus,1.00
+3,Murugappa Polytechnic,7109,Murugappa Polytechnic,1.00
+4,Vaishnavi Nagar,7178,Vaishnavi Nagar,1.00
+5,Thirumullaivoyal,7187,Thirumullaivoyal,1.00
+6,Ambattur OT Bus Stand,5818,Ambattur O.T Bus Stand,1.00
+7,Canara Bank,5699,Canara Bank,1.00
+8,Dunlop,5700,Dunlop,1.00
+9,Telephone Exchange,6775,Telephone Exchange,1.00
+10,Ambattur Industrial Estate,9923,Ambattur Industrial Estate,1.00
+11,Britannia Bus Stop Padi,10369,Padi Britannia Bus Stop,0.80
+12,Padi Lucas TVS,5706,Padi Lucas Tvs,1.00
+13,Anna Nagar West Depot,9835,Anna Nagar West Depot,1.00
+14,Thirumangalam,5707,Thirumangalam,1.00
+15,12th Main Road,194,12th Main Road,1.00
+16,Blue Star,5678,Blue Star,1.00
+17,Anna Nagar Roundtana,5679,Anna Nagar Roundtana,1.00
+18,Anna Arch,5680,Anna Arch,1.00
+19,Metha Nagar,5682,Metha Nagar,1.00
+20,Nungambakkam Railway Station,9560,Nungambakkam Railway Station,1.00
+21,Loyala College,5684,Loyala College,1.00
+22,Metrological Department Sterling Road,78,Metrological Department Sterling Road,1.00
+23,Womens Christian College,147,Womens Christian College,1.00
+24,D P I,38,D P I,1.00
+25,Ethiraj College,1300,Ethiraj College,1.00
+26,Quaid E Millath Arts College,5685,Quaid E Millath Arts College,1.00
+27,Lic,66,Lic,1.00
+28,Shanthi Theatre,121,Shanthi Theatre,1.00
+29,D1 Police Station,1091,D1 Police Station,1.00
+30,Bells Road,778,Bells Road,1.00
+31,Gosha Or Kasthuribai Hospital,1428,Gosha,1.00
+32,Triplicane,4849,Triplicane,1.00
+33,Kannagi Statue Or Presidency College,5681,Kannagi Statue Or Presidency College,1.00
+34,Marina Beach,2602,Marina Beach,1.00
+35,Madras University,2414,Madras University,1.00
+36,Anna Square,495,Anna Square Bus Terminus one,1.00
