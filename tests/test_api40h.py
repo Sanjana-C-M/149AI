@@ -18,6 +18,12 @@ def test_health_returns_ok() -> None:
     assert response.json() == {"status": "ok"}
 
 
+def test_health_cors_allows_localhost_5173() -> None:
+    response = client.get("/health", headers={"Origin": "http://localhost:5173"})
+    assert response.status_code == 200
+    assert response.headers.get("access-control-allow-origin") == "http://localhost:5173"
+
+
 def test_known_stop_returns_ok_and_calendar_fallback_dates() -> None:
     fixed_now = datetime(2026, 11, 29, 8, 0, 0, tzinfo=IST)
     expected = next_departures("Pattabiram Terminal", now=fixed_now)

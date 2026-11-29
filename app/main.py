@@ -4,6 +4,7 @@ from datetime import datetime
 from typing import Any
 
 from fastapi import FastAPI, Form
+from fastapi.middleware.cors import CORSMiddleware
 from rapidfuzz import fuzz, process, utils
 
 from app.logic40h import feed_status, load_stops, next_departures, resolve_now
@@ -16,6 +17,12 @@ from app.respond40h import (
 MATCH_THRESHOLD = 80.0
 
 app = FastAPI(title="40H Voice Bus Assistant (Text Prototype)")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
 
 
 def get_now() -> datetime:
