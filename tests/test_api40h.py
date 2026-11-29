@@ -1,10 +1,11 @@
 from datetime import datetime
+from pathlib import Path
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
 from fastapi.testclient import TestClient
 
-from app.logic40h import SOURCE_LABEL, next_departures
+from app.logic40h import DEFAULT_GTFS_DIR, SOURCE_LABEL, _load_route_feed, next_departures
 from app.main import app
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -17,7 +18,7 @@ def test_health_returns_ok() -> None:
     assert response.json() == {"status": "ok"}
 
 
-def test_known_stop_returns_ok_and_time_from_next_departures() -> None:
+def test_known_stop_returns_ok_and_calendar_fallback_dates() -> None:
     fixed_now = datetime(2026, 11, 29, 8, 0, 0, tzinfo=IST)
     expected = next_departures("Pattabiram Terminal", now=fixed_now)
 
@@ -34,9 +35,32 @@ def test_known_stop_returns_ok_and_time_from_next_departures() -> None:
     assert str(expected["departures"][0]["minutes_until"]) in data["reply_ta"]
     assert data["is_scheduled"] is True
     assert data["source"] == SOURCE_LABEL
-    assert "feed_start_date" in data
-    assert "feed_end_date" in data
-    assert "timetable_current" in data
+    assert data["feed_start_date"] == "20240501"
+    assert data["feed_end_date"] == "20300501"
+    assert data["timetable_current"] is True
+
+
+def test_feed_info_dates_used_when_present() -> None:
+    fixed_now = datetime(2026, 11, 29, 8, 0, 0, tzinfo=IST)
+    real_feed = _load_route_feed(str(Path(DEFAULT_GTFS_DIR).resolve()))
+    expired_feed = {
+        **real_feed,
+        "feed_start_date": "20250101",
+        "feed_end_date": "20251231",
+    }
+
+    with (
+        patch("app.main.get_now", return_value=fixed_now),
+        patch("app.logic40h._load_route_feed", return_value=expired_feed),
+    ):
+        response = client.post("/api/ask", data={"text": "Pattabiram Terminal"})
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["status"] == "ok"
+    assert data["feed_start_date"] == "20250101"
+    assert data["feed_end_date"] == "20251231"
+    assert data["timetable_current"] is False
 
 
 def test_unknown_stop_returns_needs_followup() -> None:

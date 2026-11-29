@@ -126,40 +126,23 @@ def load_full_trips(gtfs_dir: Path | str = DEFAULT_GTFS_DIR) -> dict[str, dict[s
     return dict(feed["full_trips"])
 
 
-def feed_status(
-    now: datetime | None = None,
-    gtfs_dir: Path | str = DEFAULT_GTFS_DIR,
-) -> dict[str, Any]:
-    """Read feed_info.txt dates and report whether today (IST) is inside that range."""
-    now_ist = resolve_now(now)
-    today = now_ist.strftime("%Y%m%d")
-    feed = _load_route_feed(str(Path(gtfs_dir).resolve()))
-    start_date = feed["feed_start_date"]
-    end_date = feed["feed_end_date"]
-    timetable_current = bool(
-        start_date and end_date and start_date <= today <= end_date
-    )
-    return {
-        "feed_start_date": start_date,
-        "feed_end_date": end_date,
-        "timetable_current": timetable_current,
-        "source": SOURCE_LABEL,
-        "is_scheduled": True,
-    }
+def _is_valid_yyyymmdd(value: str) -> bool:
+    """Return True if value is a valid YYYYMMDD calendar date string."""
+    if len(value) != 8 or not value.isdigit():
+        return False
+    try:
+        datetime.strptime(value, "%Y%m%d")
+    except ValueError:
+        return False
+    return True
 
 
-def service_today(
-    now: datetime | None = None,
-    gtfs_dir: Path | str = DEFAULT_GTFS_DIR,
-) -> dict[str, Any]:
-    """Return active service_id values from calendar.txt for today in Asia/Kolkata."""
-    now_ist = resolve_now(now)
-    today = now_ist.strftime("%Y%m%d")
-    weekday = now_ist.strftime("%A").lower()
-    resolved_dir = str(Path(gtfs_dir).resolve())
-    feed = _load_route_feed(resolved_dir)
-    status = feed_status(now_ist, gtfs_dir=resolved_dir)
-
+def _active_services_for_day(
+    feed: dict[str, Any],
+    today: str,
+    weekday: str,
+) -> tuple[set[str], bool, str]:
+    """Compute active service_ids and calendar_dates status for a YYYYMMDD date."""
     active: set[str] = set()
     for row in feed["calendar"]:
         if row[weekday] == "1" and row["start_date"] <= today <= row["end_date"]:
@@ -178,6 +161,76 @@ def service_today(
                 elif row["exception_type"] == "2":
                     active.discard(row["service_id"])
 
+    return active, calendar_dates_present, calendar_dates_note
+
+
+def feed_status(
+    now: datetime | None = None,
+    gtfs_dir: Path | str = DEFAULT_GTFS_DIR,
+) -> dict[str, Any]:
+    """Read feed_info.txt dates (falling back to calendar.txt) and check if today is in range."""
+    now_ist = resolve_now(now)
+    today = now_ist.strftime("%Y%m%d")
+    weekday = now_ist.strftime("%A").lower()
+    feed = _load_route_feed(str(Path(gtfs_dir).resolve()))
+
+    info_start = feed["feed_start_date"]
+    info_end = feed["feed_end_date"]
+    if (
+        _is_valid_yyyymmdd(info_start)
+        and _is_valid_yyyymmdd(info_end)
+        and info_start <= info_end
+    ):
+        start_date = info_start
+        end_date = info_end
+        date_source = "feed_info"
+    else:
+        active, _, _ = _active_services_for_day(feed, today, weekday)
+        valid_rows = [
+            row
+            for row in feed["calendar"]
+            if _is_valid_yyyymmdd(row.get("start_date", "").strip())
+            and _is_valid_yyyymmdd(row.get("end_date", "").strip())
+        ]
+        candidate_rows = [row for row in valid_rows if row["service_id"] in active]
+        if not candidate_rows:
+            candidate_rows = [row for row in valid_rows if row.get(weekday) == "1"] or valid_rows
+        if candidate_rows:
+            start_date = min(row["start_date"].strip() for row in candidate_rows)
+            end_date = max(row["end_date"].strip() for row in candidate_rows)
+        else:
+            start_date = ""
+            end_date = ""
+        date_source = "calendar"
+
+    timetable_current = bool(
+        start_date and end_date and start_date <= today <= end_date
+    )
+    return {
+        "feed_start_date": start_date,
+        "feed_end_date": end_date,
+        "date_source": date_source,
+        "timetable_current": timetable_current,
+        "source": SOURCE_LABEL,
+        "is_scheduled": True,
+    }
+
+
+def service_today(
+    now: datetime | None = None,
+    gtfs_dir: Path | str = DEFAULT_GTFS_DIR,
+) -> dict[str, Any]:
+    """Return active service_id values from calendar.txt for today in Asia/Kolkata."""
+    now_ist = resolve_now(now)
+    today = now_ist.strftime("%Y%m%d")
+    weekday = now_ist.strftime("%A").lower()
+    resolved_dir = str(Path(gtfs_dir).resolve())
+    feed = _load_route_feed(resolved_dir)
+    status = feed_status(now_ist, gtfs_dir=resolved_dir)
+    active, calendar_dates_present, calendar_dates_note = _active_services_for_day(
+        feed, today, weekday
+    )
+
     return {
         "date": today,
         "weekday": weekday,
@@ -186,6 +239,7 @@ def service_today(
         "calendar_dates_note": calendar_dates_note,
         "feed_start_date": status["feed_start_date"],
         "feed_end_date": status["feed_end_date"],
+        "date_source": status["date_source"],
         "timetable_current": status["timetable_current"],
         "source": SOURCE_LABEL,
         "is_scheduled": True,
@@ -245,6 +299,7 @@ def next_departures(
         "calendar_dates_note": svc["calendar_dates_note"],
         "feed_start_date": svc["feed_start_date"],
         "feed_end_date": svc["feed_end_date"],
+        "date_source": svc["date_source"],
         "timetable_current": svc["timetable_current"],
         "source": SOURCE_LABEL,
         "is_scheduled": True,

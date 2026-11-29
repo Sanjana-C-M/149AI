@@ -134,14 +134,50 @@ class TestLogic40H(unittest.TestCase):
             self.assertIs(res["is_scheduled"], True)
             self.assertIn("calendar_dates.txt missing", res["calendar_dates_note"])
 
-    def test_timetable_current_false_when_today_outside_feed_range(self) -> None:
+    def test_feed_status_uses_feed_info_and_calendar_fallback(self) -> None:
         today = datetime(2026, 11, 29, 12, 0, 0, tzinfo=IST)
-        # Actual feed_info.txt has blank start/end dates -> must not claim current
+
+        # Real data/mtc/ has blank feed_info dates -> falls back to active calendar.txt rows
         real_status = feed_status(now=today)
-        self.assertIs(real_status["timetable_current"], False)
+        self.assertEqual(real_status["date_source"], "calendar")
+        self.assertEqual(real_status["feed_start_date"], "20240501")
+        self.assertEqual(real_status["feed_end_date"], "20300501")
+        self.assertIs(real_status["timetable_current"], True)
         self.assertEqual(real_status["source"], SOURCE_LABEL)
         self.assertIs(real_status["is_scheduled"], True)
 
+        # Outside calendar.txt range -> calendar fallback still reports timetable_current=False
+        far_future = datetime(2035, 1, 1, 12, 0, 0, tzinfo=IST)
+        future_status = feed_status(now=far_future)
+        self.assertEqual(future_status["date_source"], "calendar")
+        self.assertEqual(future_status["feed_start_date"], "20240501")
+        self.assertEqual(future_status["feed_end_date"], "20300501")
+        self.assertIs(future_status["timetable_current"], False)
+
+        # Calendar fallback picks earliest start_date and latest end_date across active rows
+        with tempfile.TemporaryDirectory() as tmp:
+            gtfs_dir = Path(tmp)
+            _write_gtfs_fixture(
+                gtfs_dir,
+                feed_start_date="",
+                feed_end_date="",
+                trips_rows=[],
+                stop_times_rows=[],
+            )
+            (gtfs_dir / "calendar.txt").write_text(
+                "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n"
+                "Regular,1,1,1,1,1,1,1,20250101,20271231\n"
+                "Weekend,0,0,0,0,0,1,1,20240601,20280630\n"
+                "WeekdayOnly,1,1,1,1,1,0,0,20200101,20350101\n",
+                encoding="utf-8",
+            )
+            cal_status = feed_status(now=today, gtfs_dir=gtfs_dir)
+            self.assertEqual(cal_status["date_source"], "calendar")
+            self.assertEqual(cal_status["feed_start_date"], "20240601")
+            self.assertEqual(cal_status["feed_end_date"], "20280630")
+            self.assertIs(cal_status["timetable_current"], True)
+
+        # Explicit feed_info.txt dates take precedence over calendar.txt
         with tempfile.TemporaryDirectory() as tmp:
             gtfs_dir = Path(tmp)
             _write_gtfs_fixture(
@@ -152,11 +188,20 @@ class TestLogic40H(unittest.TestCase):
                 stop_times_rows=[],
             )
             expired = feed_status(now=today, gtfs_dir=gtfs_dir)
+            self.assertEqual(expired["date_source"], "feed_info")
             self.assertIs(expired["timetable_current"], False)
             self.assertEqual(expired["feed_start_date"], "20250101")
             self.assertEqual(expired["feed_end_date"], "20251231")
 
+            current_feed = feed_status(
+                now=datetime(2025, 6, 15, 12, 0, 0, tzinfo=IST),
+                gtfs_dir=gtfs_dir,
+            )
+            self.assertEqual(current_feed["date_source"], "feed_info")
+            self.assertIs(current_feed["timetable_current"], True)
+
             svc = service_today(now=today, gtfs_dir=gtfs_dir)
+            self.assertEqual(svc["date_source"], "feed_info")
             self.assertIn("no exceptions applied", svc["calendar_dates_note"])
 
 
