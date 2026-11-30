@@ -51,7 +51,6 @@ Open `.env` and replace `your_gnani_key_here` with your Gnani API key. `.env` is
 | web speech for STT |
 | `GNANI_TTS_VOICE` | `Nalini` | TTS voice |
 | `GNANI_TTS_MODEL` | `timbre-v2.5` | TTS model |
-| `GNANI_STT_MODEL` | *(Gnani default)* | Set `prisma-v3.0` to also send Tamil stop names as recognition hints (only if your key has that model) |
 | `GNANI_TIMEOUT_SECONDS` | `15` | Network timeout per Gnani call |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated frontend origins allowed to call the API |
 
