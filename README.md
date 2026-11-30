@@ -13,7 +13,7 @@ Source: https://github.com/ungalsoththu/ChennaiGTFS
 ## How it works
 
 ```
-rider speaks Tamil ──► 16 kHz mono WAV ──► POST /api/ask ──► Gnani STT (ta-IN)
+rider speaks Tamil ──► 16 kHz mono WAV ──► POST /api/ask ──►web speech for STT (ta-IN)
                                                                   │ transcript
                                           stop matcher (English + Tamil)
                                                                   │ stop
