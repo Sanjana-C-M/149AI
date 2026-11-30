@@ -1,4 +1,6 @@
-export const BACKEND_URL = "http://127.0.0.1:8000";
+// Set VITE_BACKEND_URL in Vercel (or frontend/.env.local) to your backend address.
+// Falls back to the local backend when the variable is not set.
+export const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://127.0.0.1:8000";
 export const ENABLE_AUDIO = true;
 
 let activeBaseUrl = BACKEND_URL;
@@ -96,6 +98,31 @@ export async function synthesizeSpeech(text, baseUrl = activeBaseUrl) {
   });
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`);
+  }
+  return response.json();
+}
+
+/**
+ * POST {base}/api/transcribe (multipart "audio", 16 kHz mono WAV).
+ * Gnani Prisma converts the speech to Tamil text. Resolves with { transcript }.
+ */
+export async function transcribeAudio(audioBlob, baseUrl = activeBaseUrl) {
+  const base = normalizeBaseUrl(baseUrl);
+  const formData = new FormData();
+  formData.append("audio", audioBlob, "question.wav");
+
+  const response = await fetch(`${base}/api/transcribe`, {
+    method: "POST",
+    body: formData,
+  });
+  if (!response.ok) {
+    let detail = "";
+    try {
+      detail = (await response.json())?.detail ?? "";
+    } catch {
+      detail = "";
+    }
+    throw new Error(detail || `HTTP ${response.status}`);
   }
   return response.json();
 }
