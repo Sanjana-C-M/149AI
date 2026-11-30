@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+frontend
+samples
+tests
+**/__pycache__
+**/.pytest_cache
+.env
+.env.*
+!.env.example
+*.wav
+*.mp3

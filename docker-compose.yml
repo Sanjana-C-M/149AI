@@ -1,0 +1,24 @@
+# Start everything with one command:  docker compose up --build
+#   Frontend (the app):  http://localhost:3000
+#   Backend (API):       http://localhost:8000/health
+#
+# No keys are needed to start. Without GNANI_API_KEY the app still works:
+# the stop answers and the demo questions work, and the spoken replies fall back.
+# To use Gnani, put GNANI_API_KEY in a .env file next to this file (see .env.example).
+
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      GNANI_API_KEY: ${GNANI_API_KEY:-}
+      GNANI_TTS_VOICE: ${GNANI_TTS_VOICE:-Nalini}
+      GNANI_TTS_MODEL: ${GNANI_TTS_MODEL:-timbre-v2.5}
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
