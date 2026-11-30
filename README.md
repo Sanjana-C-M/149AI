@@ -2,7 +2,7 @@
 
 Voice-first bus arrival guidance for Chennai riders. Ask in Tamil, get the next scheduled bus time.
 
-Status: prototype, using MTC GTFS scheduled timetables (no live tracking).
+Status: prototype(only for 40 H routes), using MTC GTFS scheduled timetables (no live tracking).
 
 Source: https://github.com/ungalsoththu/ChennaiGTFS
 
@@ -48,7 +48,7 @@ Open `.env` and replace `your_gnani_key_here` with your Gnani API key. `.env` is
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `GNANI_API_KEY` | (required) | Gnani key for STT and TTS |
+| web speech for STT |
 | `GNANI_TTS_VOICE` | `Nalini` | TTS voice |
 | `GNANI_TTS_MODEL` | `timbre-v2.5` | TTS model |
 | `GNANI_STT_MODEL` | *(Gnani default)* | Set `prisma-v3.0` to also send Tamil stop names as recognition hints (only if your key has that model) |
