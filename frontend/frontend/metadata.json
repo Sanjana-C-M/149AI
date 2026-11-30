@@ -1,6 +1,0 @@
-{
-  "name": "149AI",
-  "description": "Prototype voice-first bus assistant for Chennai riders on Route 40H.",
-  "requestFramePermissions": ["microphone"],
-  "majorCapabilities": []
-}
