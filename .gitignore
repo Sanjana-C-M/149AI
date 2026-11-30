@@ -1,5 +1,9 @@
-﻿.env
+.env
 .venv/
 __pycache__/
 node_modules/
 *.pyc
+samples/
+*.wav
+.pytest_cache/
+frontend/dist/
