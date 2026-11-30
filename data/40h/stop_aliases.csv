@@ -1,0 +1,142 @@
+seq,app_name,lang,alias,reviewed
+1,Pattabiram Terminal,en,Pattabiram Terminal,yes
+1,Pattabiram Terminal,en,Pattabiram Terminus,yes
+1,Pattabiram Terminal,en,Pattabiram,yes
+1,Pattabiram Terminal,ta,பட்டாபிராம் பேருந்து முனையம்,no
+1,Pattabiram Terminal,ta,பட்டாபிராம் முனையம்,no
+1,Pattabiram Terminal,ta,பட்டாபிராம்,no
+2,Avadi Terminal,en,Avadi Terminal,yes
+2,Avadi Terminal,en,Avadi Bus Terminus,yes
+2,Avadi Terminal,en,Avadi,yes
+2,Avadi Terminal,ta,ஆவடி பேருந்து முனையம்,no
+2,Avadi Terminal,ta,ஆவடி முனையம்,no
+2,Avadi Terminal,ta,ஆவடி,no
+3,Murugappa Polytechnic,en,Murugappa Polytechnic,yes
+3,Murugappa Polytechnic,ta,முருகப்பா பாலிடெக்னிக்,no
+4,Vaishnavi Nagar,en,Vaishnavi Nagar,yes
+4,Vaishnavi Nagar,ta,வைஷ்ணவி நகர்,no
+5,Thirumullaivoyal,en,Thirumullaivoyal,yes
+5,Thirumullaivoyal,en,Thirumullaivayal,yes
+5,Thirumullaivoyal,ta,திருமுல்லைவாயில்,no
+6,Ambattur OT Bus Stand,en,Ambattur OT Bus Stand,yes
+6,Ambattur OT Bus Stand,en,Ambattur O.T Bus Stand,yes
+6,Ambattur OT Bus Stand,en,Ambattur O T Bus Stand,yes
+6,Ambattur OT Bus Stand,en,Ambattur Bus Stand,yes
+6,Ambattur OT Bus Stand,en,Ambattur OT,yes
+6,Ambattur OT Bus Stand,ta,அம்பத்தூர் ஓ.டி. பேருந்து நிலையம்,no
+6,Ambattur OT Bus Stand,ta,அம்பத்தூர் ஓடி,no
+6,Ambattur OT Bus Stand,ta,அம்பத்தூர் பேருந்து நிலையம்,no
+7,Canara Bank,en,Canara Bank,yes
+7,Canara Bank,ta,கனரா வங்கி,no
+8,Dunlop,en,Dunlop,yes
+8,Dunlop,ta,டன்லப்,no
+9,Telephone Exchange,en,Telephone Exchange,yes
+9,Telephone Exchange,ta,தொலைபேசி நிலையம்,no
+9,Telephone Exchange,ta,டெலிபோன் எக்ஸ்சேஞ்ச்,no
+10,Ambattur Industrial Estate,en,Ambattur Industrial Estate,yes
+10,Ambattur Industrial Estate,ta,அம்பத்தூர் தொழிற்பேட்டை,no
+10,Ambattur Industrial Estate,ta,அம்பத்தூர் இண்டஸ்ட்ரியல் எஸ்டேட்,no
+11,Britannia Bus Stop Padi,en,Britannia Bus Stop Padi,yes
+11,Britannia Bus Stop Padi,en,Padi Britannia Bus Stop,yes
+11,Britannia Bus Stop Padi,en,Padi Britannia,yes
+11,Britannia Bus Stop Padi,en,Britannia,yes
+11,Britannia Bus Stop Padi,ta,பாடி பிரிட்டானியா பேருந்து நிறுத்தம்,no
+11,Britannia Bus Stop Padi,ta,பாடி பிரிட்டானியா,no
+11,Britannia Bus Stop Padi,ta,பிரிட்டானியா,no
+12,Padi Lucas TVS,en,Padi Lucas TVS,yes
+12,Padi Lucas TVS,en,Lucas TVS,yes
+12,Padi Lucas TVS,ta,பாடி லூகாஸ் டிவிஎஸ்,no
+12,Padi Lucas TVS,ta,லூகாஸ் டிவிஎஸ்,no
+13,Anna Nagar West Depot,en,Anna Nagar West Depot,yes
+13,Anna Nagar West Depot,ta,அண்ணா நகர் மேற்கு பணிமனை,no
+13,Anna Nagar West Depot,ta,அண்ணா நகர் வெஸ்ட் டிப்போ,no
+14,Thirumangalam,en,Thirumangalam,yes
+14,Thirumangalam,ta,திருமங்கலம்,no
+15,12th Main Road,en,12th Main Road,yes
+15,12th Main Road,en,Twelfth Main Road,yes
+15,12th Main Road,ta,12வது மெயின் ரோடு,no
+15,12th Main Road,ta,பன்னிரண்டாவது மெயின் ரோடு,no
+16,Blue Star,en,Blue Star,yes
+16,Blue Star,ta,புளூ ஸ்டார்,no
+16,Blue Star,ta,ப்ளூ ஸ்டார்,no
+17,Anna Nagar Roundtana,en,Anna Nagar Roundtana,yes
+17,Anna Nagar Roundtana,en,Anna Nagar Roundana,yes
+17,Anna Nagar Roundtana,en,Anna Nagar Roundabout,yes
+17,Anna Nagar Roundtana,ta,அண்ணா நகர் ரவுண்டானா,no
+18,Anna Arch,en,Anna Arch,yes
+18,Anna Arch,ta,அண்ணா ஆர்ச்,no
+18,Anna Arch,ta,அண்ணா வளைவு,no
+19,Metha Nagar,en,Metha Nagar,yes
+19,Metha Nagar,en,Mehta Nagar,yes
+19,Metha Nagar,ta,மேத்தா நகர்,no
+20,Nungambakkam Railway Station,en,Nungambakkam Railway Station,yes
+20,Nungambakkam Railway Station,ta,நுங்கம்பாக்கம் ரயில் நிலையம்,no
+21,Loyala College,en,Loyala College,yes
+21,Loyala College,en,Loyola College,yes
+21,Loyala College,ta,லயோலா கல்லூரி,no
+22,Metrological Department Sterling Road,en,Metrological Department Sterling Road,yes
+22,Metrological Department Sterling Road,en,Meteorological Department Sterling Road,yes
+22,Metrological Department Sterling Road,en,Meteorological Department,yes
+22,Metrological Department Sterling Road,ta,வானிலை ஆய்வு மையம்,no
+22,Metrological Department Sterling Road,ta,வானிலை ஆய்வு மையம் ஸ்டெர்லிங் சாலை,no
+23,Womens Christian College,en,Womens Christian College,yes
+23,Womens Christian College,en,Women's Christian College,yes
+23,Womens Christian College,ta,மகளிர் கிறிஸ்தவ கல்லூரி,no
+23,Womens Christian College,ta,வுமன்ஸ் கிறிஸ்டியன் காலேஜ்,no
+24,D P I,en,D P I,yes
+24,D P I,en,DPI,yes
+24,D P I,ta,டிபிஐ,no
+24,D P I,ta,டி.பி.ஐ,no
+25,Ethiraj College,en,Ethiraj College,yes
+25,Ethiraj College,ta,எத்திராஜ் கல்லூரி,no
+26,Quaid E Millath Arts College,en,Quaid E Millath Arts College,yes
+26,Quaid E Millath Arts College,en,Quaid E Millath College,yes
+26,Quaid E Millath Arts College,en,Kaide Millath College,yes
+26,Quaid E Millath Arts College,ta,காயிதே மில்லத் கலைக் கல்லூரி,no
+26,Quaid E Millath Arts College,ta,காயிதே மில்லத் கல்லூரி,no
+27,Lic,en,Lic,yes
+27,Lic,en,LIC Building,yes
+27,Lic,ta,எல்ஐசி,no
+27,Lic,ta,எல்.ஐ.சி,no
+28,Shanthi Theatre,en,Shanthi Theatre,yes
+28,Shanthi Theatre,en,Shanthi Theater,yes
+28,Shanthi Theatre,en,Santhi Theatre,yes
+28,Shanthi Theatre,ta,சாந்தி திரையரங்கம்,no
+28,Shanthi Theatre,ta,சாந்தி தியேட்டர்,no
+29,D1 Police Station,en,D1 Police Station,yes
+29,D1 Police Station,en,D 1 Police Station,yes
+29,D1 Police Station,ta,டி1 காவல் நிலையம்,no
+29,D1 Police Station,ta,டி 1 போலீஸ் ஸ்டேஷன்,no
+30,Bells Road,en,Bells Road,yes
+30,Bells Road,ta,பெல்ஸ் ரோடு,no
+31,Gosha Or Kasthuribai Hospital,en,Gosha Or Kasthuribai Hospital,yes
+31,Gosha Or Kasthuribai Hospital,en,Gosha,yes
+31,Gosha Or Kasthuribai Hospital,en,Gosha Hospital,yes
+31,Gosha Or Kasthuribai Hospital,en,Kasthuribai Hospital,yes
+31,Gosha Or Kasthuribai Hospital,ta,கோஷா மருத்துவமனை,no
+31,Gosha Or Kasthuribai Hospital,ta,கோஷா,no
+31,Gosha Or Kasthuribai Hospital,ta,கஸ்தூரிபாய் மருத்துவமனை,no
+32,Triplicane,en,Triplicane,yes
+32,Triplicane,ta,திருவல்லிக்கேணி,no
+33,Kannagi Statue Or Presidency College,en,Kannagi Statue Or Presidency College,yes
+33,Kannagi Statue Or Presidency College,en,Kannagi Statue,yes
+33,Kannagi Statue Or Presidency College,en,Presidency College,yes
+33,Kannagi Statue Or Presidency College,ta,கண்ணகி சிலை,no
+33,Kannagi Statue Or Presidency College,ta,பிரசிடென்சி கல்லூரி,no
+33,Kannagi Statue Or Presidency College,ta,கண்ணகி சிலை பிரசிடென்சி கல்லூரி,no
+34,Marina Beach,en,Marina Beach,yes
+34,Marina Beach,en,Marina,yes
+34,Marina Beach,ta,மெரினா கடற்கரை,no
+34,Marina Beach,ta,மெரினா பீச்,no
+34,Marina Beach,ta,மெரினா,no
+35,Madras University,en,Madras University,yes
+35,Madras University,en,University Of Madras,yes
+35,Madras University,en,Chennai University,yes
+35,Madras University,ta,சென்னைப் பல்கலைக்கழகம்,no
+35,Madras University,ta,மெட்ராஸ் பல்கலைக்கழகம்,no
+35,Madras University,ta,மெட்ராஸ் யுனிவர்சிட்டி,no
+36,Anna Square,en,Anna Square,yes
+36,Anna Square,en,Anna Square Bus Terminus one,yes
+36,Anna Square,en,Anna Square Bus Terminus,yes
+36,Anna Square,ta,அண்ணா சதுக்கம்,no
+36,Anna Square,ta,அண்ணா ஸ்கொயர்,no
