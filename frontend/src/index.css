@@ -1,0 +1,421 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Anchor Jack";
+  src: url("/fonts/AnchorJack.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --purple-bg: #090514;
+  --purple-surface: rgba(24, 14, 46, 0.56);
+  --purple-sub: rgba(14, 8, 28, 0.62);
+  --purple-border: rgba(216, 180, 254, 0.22);
+  --purple-text: #f8f5ff;
+  --purple-muted: #b8add9;
+  --purple-accent: #8b5cf6;
+  --purple-call: #10b981;
+  --purple-warn: #f59e0b;
+  --purple-err: #ef4444;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "VT323", "Noto Sans Tamil", ui-monospace, SFMono-Regular, Menlo, monospace;
+    background-color: var(--purple-bg);
+    color: var(--purple-text);
+    letter-spacing: 0.02em;
+  }
+
+  .font-app-name {
+    font-family: "Anchor Jack", "VT323", sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  .font-tamil {
+    font-family: "VT323", "Noto Sans Tamil", monospace;
+  }
+}
+
+/* Dark Purple Glassmorphism surfaces */
+.glass-panel {
+  background: rgba(24, 14, 46, 0.64);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid rgba(216, 180, 254, 0.24);
+  box-shadow:
+    0 24px 64px rgba(4, 2, 12, 0.55),
+    inset 0 1px 0 rgba(243, 232, 255, 0.14);
+}
+
+.phone-glass-panel {
+  background: rgba(24, 14, 46, 0.88);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  box-shadow:
+    0 24px 60px rgba(72, 54, 34, 0.28),
+    inset 0 1px 0 rgba(243, 232, 255, 0.16);
+}
+
+.glass-subpanel {
+  background: rgba(13, 7, 26, 0.68);
+  border: 1px solid rgba(216, 180, 254, 0.18);
+}
+
+.glass-key {
+  background: rgba(46, 28, 82, 0.54);
+  border: 1px solid rgba(216, 180, 254, 0.2);
+  box-shadow:
+    0 4px 12px rgba(4, 2, 12, 0.32),
+    inset 0 1px 0 rgba(243, 232, 255, 0.12);
+}
+
+.glass-key:hover {
+  background: rgba(88, 52, 152, 0.64);
+  border-color: rgba(216, 180, 254, 0.36);
+}
+
+/* Dark Purple ambient backdrop (Home & Kiosk) */
+.purple-ambient-bg {
+  background-color: #090514;
+  background-image:
+    radial-gradient(circle at 20% 22%, rgba(139, 92, 246, 0.28) 0%, transparent 50%),
+    radial-gradient(circle at 80% 78%, rgba(88, 28, 135, 0.36) 0%, transparent 54%),
+    linear-gradient(130deg, #090514 0%, #140b29 48%, #221042 100%);
+}
+
+/* Calm slow-moving warm beige backdrop for the cell phone screen */
+.beige-calm-bg {
+  background: linear-gradient(145deg, #f6f0e6 0%, #ede2cf 48%, #e4d4bc 100%);
+}
+
+@keyframes beige-drift-a {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+}
+
+@keyframes beige-drift-b {
+  0% {
+    transform: translate3d(4%, 3%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(0.98);
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.04);
+  }
+}
+
+.beige-orb-1 {
+  animation: beige-drift-a 18s ease-in-out infinite;
+}
+
+.beige-orb-2 {
+  animation: beige-drift-b 22s ease-in-out infinite;
+}
+
+/* Retro blinking cursor for looping AI typing animation */
+@keyframes retro-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.retro-cursor-blink {
+  animation: retro-blink 0.85s steps(2, start) infinite;
+}
+
+/* Continuous moving italic tagline ticker */
+@keyframes tagline-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.tagline-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tagline-marquee 15s linear infinite;
+}
+
+/* Screen entrance crossfade */
+@keyframes screen-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.screen-fade-in {
+  animation: screen-fade-in 260ms ease-out both;
+}
+
+/* Kiosk red button hotspot glow */
+@keyframes red-kiosk-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(239, 68, 68, 0.8),
+      0 0 26px rgba(220, 38, 38, 0.75);
+  }
+  50% {
+    box-shadow:
+      0 0 0 14px rgba(239, 68, 68, 0),
+      0 0 42px rgba(248, 113, 113, 0.95);
+  }
+}
+
+.kiosk-red-glow {
+  animation: red-kiosk-glow 2s ease-in-out infinite;
+}
+
+/* Passing city bus animation on the foreground road */
+@keyframes scene-bus-pass {
+  0% {
+    transform: translateX(-340px);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(1520px);
+    opacity: 0;
+  }
+}
+
+.scene-bus-pass {
+  animation: scene-bus-pass 13s linear infinite;
+}
+
+/* Gentle tree sway for animated bus stop */
+@keyframes tree-sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.scene-tree-sway {
+  transform-origin: bottom center;
+  animation: tree-sway 5.5s ease-in-out infinite;
+}
+
+/* Gentle cloud drift */
+@keyframes cloud-drift {
+  0% {
+    transform: translateX(-18px);
+  }
+  50% {
+    transform: translateX(18px);
+  }
+  100% {
+    transform: translateX(-18px);
+  }
+}
+
+.scene-cloud-drift {
+  animation: cloud-drift 18s ease-in-out infinite;
+}
+
+/* Bus icon moving along route line while sending */
+@keyframes bus-travel {
+  0% {
+    transform: translateX(0%);
+  }
+  50% {
+    transform: translateX(calc(100% - 28px));
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.bus-loading-track {
+  position: relative;
+  width: 100%;
+  height: 28px;
+}
+
+.bus-loading-mover {
+  animation: bus-travel 2s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(14, 8, 28, 0.45);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(196, 181, 253, 0.32);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 181, 253, 0.55);
+}
+
+/* Home page sequential single-road bus pass (cycles Road 1 -> Road 2 -> Road 3) */
+@keyframes home-road-bus-pass {
+  0% {
+    transform: translateX(-160px);
+  }
+  100% {
+    transform: translateX(1720px);
+  }
+}
+
+.home-road-bus-pass {
+  animation: home-road-bus-pass 7.5s linear 1 forwards;
+}
+
+.home-road-bus-pass.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes home-bus-bounce {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  40% {
+    transform: translateY(-7px) scale(1.08);
+  }
+  70% {
+    transform: translateY(-2px) scale(1.04);
+  }
+}
+
+.home-bus-hovered {
+  animation: home-bus-bounce 0.6s ease-in-out infinite;
+}
+
+@keyframes home-exhaust-puff {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate(-26px, -16px) scale(1.55);
+    opacity: 0;
+  }
+}
+
+.home-exhaust-puff-1 {
+  animation: home-exhaust-puff 0.7s ease-out infinite;
+}
+
+.home-exhaust-puff-2 {
+  animation: home-exhaust-puff 0.7s ease-out 0.35s infinite;
+}
+
+/* Smooth realistic bus coming out of the screen when Start is pressed */
+@keyframes bus-pop-out-screen {
+  0% {
+    transform: scale(0.12) translateY(38px);
+    opacity: 0.65;
+  }
+  10% {
+    transform: scale(0.24) translateY(24px);
+    opacity: 1;
+  }
+  58% {
+    transform: scale(1.08) translateY(-2px);
+    opacity: 1;
+  }
+  84% {
+    transform: scale(2.45) translateY(-12px);
+    opacity: 0.96;
+  }
+  100% {
+    transform: scale(4.6) translateY(-24px);
+    opacity: 0;
+  }
+}
+
+@keyframes bus-overlay-backdrop {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.bus-overlay-backdrop {
+  animation: bus-overlay-backdrop 1080ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bus-pop-out-screen {
+  will-change: transform, opacity;
+  animation: bus-pop-out-screen 1080ms cubic-bezier(0.22, 0.78, 0.28, 1) forwards;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .purple-ambient-bg,
+  .beige-orb-1,
+  .beige-orb-2,
+  .retro-cursor-blink,
+  .tagline-marquee-track,
+  .screen-fade-in,
+  .kiosk-red-glow,
+  .scene-bus-pass,
+  .scene-tree-sway,
+  .scene-cloud-drift,
+  .bus-loading-mover,
+  .home-road-bus-pass,
+  .home-bus-hovered,
+  .home-exhaust-puff-1,
+  .home-exhaust-puff-2,
+  .bus-overlay-backdrop,
+  .bus-pop-out-screen {
+    animation: none !important;
+  }
+
+  .home-road-bus-pass {
+    transform: translateX(680px);
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "_note": "Default questions (default: true) are shown as buttons. Other questions (default: false) are answered only when spoken or typed. Answers are fixed text. Tamil is colloquial and needs a Chennai Tamil speaker to check it before the demo.",
+  "questions": [
+    {
+      "id": "route-start-end",
+      "shortLabel": "Where does 40H go?",
+      "tamilLabel": "40H பஸ் எங்கிருந்து எங்க போகும்?",
+      "questionEn": "Where does the 40H bus start and end?",
+      "questionTa": "40H பஸ் எங்கிருந்து எங்க போகும்?",
+      "keywords": [
+        "start",
+        "end",
+        "where",
+        "எங்கிருந்து",
+        "எங்க",
+        "போகும்"
+      ],
+      "answerEn": "The 40H runs from Pattabiram Terminal to Anna Square. It has 36 stops in total.",
+      "answerTa": "40H பஸ் பட்டாபிராம் டெர்மினல்ல இருந்து அண்ணா சதுக்கம் வரைக்கும் போகும். மொத்தம் 36 ஸ்டாப்பு இருக்கு.",
+      "default": true
+    },
+    {
+      "id": "anna-nagar-stops",
+      "shortLabel": "Stops near Anna Nagar?",
+      "tamilLabel": "அண்ணா நகர் பக்கத்துல 40H ஸ்டாப்பு எதெல்லாம்?",
+      "questionEn": "Which 40H stops are near Anna Nagar?",
+      "questionTa": "அண்ணா நகர் பக்கத்துல 40H ஸ்டாப்பு எதெல்லாம்?",
+      "keywords": [
+        "near",
+        "stop",
+        "stops",
+        "anna nagar",
+        "பக்கத்துல",
+        "ஸ்டாப்பு",
+        "எதெல்லாம்"
+      ],
+      "answerEn": "On the 40H, Anna Nagar West Depot (stop 13), Anna Nagar Roundtana (stop 17) and Anna Arch (stop 18) are the Anna Nagar stops.",
+      "answerTa": "அண்ணா நகர் மேற்கு டிப்போ (13), அண்ணா நகர் ரவுண்டானா (17), அண்ணா வளைவு (18). இதெல்லாம் அண்ணா நகர் ஸ்டாப்புங்க.",
+      "default": true
+    },
+    {
+      "id": "marina-beach",
+      "shortLabel": "Does it pass Marina Beach?",
+      "tamilLabel": "40H மெரினா பீச் வழியா போகுமா?",
+      "questionEn": "Does the 40H pass Marina Beach?",
+      "questionTa": "40H மெரினா பீச் வழியா போகுமா?",
+      "keywords": [
+        "வழியா",
+        "போகுமா",
+        "pass",
+        "does",
+        "through"
+      ],
+      "answerEn": "Yes. Marina Beach is stop 34 on the 40H, followed by Madras University and then Anna Square.",
+      "answerTa": "ஆமா, மெரினா பீச் 40H-ல 34-வது ஸ்டாப்பு. அதுக்கப்புறம் மெட்ராஸ் யூனிவர்சிட்டி, அப்புறம் அண்ணா சதுக்கம்.",
+      "default": true
+    },
+    {
+      "id": "extra-01",
+      "default": false,
+      "shortLabel": "40H பஸ் எங்க இருந்து கிளம்பும்?",
+      "tamilLabel": "40H பஸ் எங்க இருந்து கிளம்பும்?",
+      "questionEn": "40H பஸ் எங்க இருந்து கிளம்பும்?",
+      "questionTa": "40H பஸ் எங்க இருந்து கிளம்பும்?",
+      "keywords": [
+        "கிளம்பும்",
+        "எங்க இருந்து"
+      ],
+      "answerEn": "The 40H starts from Pattabiram Terminal.",
+      "answerTa": "40H பஸ் பட்டாபிராம் டெர்மினல்ல இருந்து கிளம்பும்."
+    },
+    {
+      "id": "extra-02",
+      "default": false,
+      "shortLabel": "40H பஸ் எங்க போய் முடியும்?",
+      "tamilLabel": "40H பஸ் எங்க போய் முடியும்?",
+      "questionEn": "40H பஸ் எங்க போய் முடியும்?",
+      "questionTa": "40H பஸ் எங்க போய் முடியும்?",
+      "keywords": [
+        "முடியும்",
+        "போய்"
+      ],
+      "answerEn": "The 40H ends at Anna Square.",
+      "answerTa": "40H பஸ் அண்ணா சதுக்கத்துல போய் முடியும்."
+    },
+    {
+      "id": "extra-03",
+      "default": false,
+      "shortLabel": "40H-ல மொத்தம் எத்தனை ஸ்டாப்பு?",
+      "tamilLabel": "40H-ல மொத்தம் எத்தனை ஸ்டாப்பு?",
+      "questionEn": "40H-ல மொத்தம் எத்தனை ஸ்டாப்பு?",
+      "questionTa": "40H-ல மொத்தம் எத்தனை ஸ்டாப்பு?",
+      "keywords": [
+        "மொத்தம்",
+        "எத்தனை"
+      ],
+      "answerEn": "The 40H has 36 stops in total.",
+      "answerTa": "மொத்தம் 36 ஸ்டாப்பு இருக்கு."
+    },
+    {
+      "id": "extra-04",
+      "default": false,
+      "shortLabel": "முதல் ஸ்டாப்பு எது?",
+      "tamilLabel": "முதல் ஸ்டாப்பு எது?",
+      "questionEn": "முதல் ஸ்டாப்பு எது?",
+      "questionTa": "முதல் ஸ்டாப்பு எது?",
+      "keywords": [
+        "முதல்",
+        "ஸ்டாப்பு"
+      ],
+      "answerEn": "The first stop is Pattabiram Terminal, stop number 1.",
+      "answerTa": "பட்டாபிராம் டெர்மினல், நம்பர் 1."
+    },
+    {
+      "id": "extra-05",
+      "default": false,
+      "shortLabel": "கடைசி ஸ்டாப்பு எது?",
+      "tamilLabel": "கடைசி ஸ்டாப்பு எது?",
+      "questionEn": "கடைசி ஸ்டாப்பு எது?",
+      "questionTa": "கடைசி ஸ்டாப்பு எது?",
+      "keywords": [
+        "கடைசி",
+        "ஸ்டாப்பு"
+      ],
+      "answerEn": "The last stop is Anna Square, stop number 36.",
+      "answerTa": "அண்ணா சதுக்கம், நம்பர் 36."
+    },
+    {
+      "id": "extra-06",
+      "default": false,
+      "shortLabel": "அவடி டெர்மினல் எந்த நம்பர்?",
+      "tamilLabel": "அவடி டெர்மினல் எந்த நம்பர்?",
+      "questionEn": "அவடி டெர்மினல் எந்த நம்பர்?",
+      "questionTa": "அவடி டெர்மினல் எந்த நம்பர்?",
+      "keywords": [
+        "அவடி",
+        "நம்பர்"
+      ],
+      "answerEn": "Avadi Terminal is stop number 2.",
+      "answerTa": "2-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-07",
+      "default": false,
+      "shortLabel": "முருகப்பா பாலிடெக்னிக் எந்த நம்பர்?",
+      "tamilLabel": "முருகப்பா பாலிடெக்னிக் எந்த நம்பர்?",
+      "questionEn": "முருகப்பா பாலிடெக்னிக் எந்த நம்பர்?",
+      "questionTa": "முருகப்பா பாலிடெக்னிக் எந்த நம்பர்?",
+      "keywords": [
+        "முருகப்பா",
+        "நம்பர்"
+      ],
+      "answerEn": "Murugappa Polytechnic is stop number 3.",
+      "answerTa": "3-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-08",
+      "default": false,
+      "shortLabel": "வைஷ்ணவி நகர் எந்த நம்பர்?",
+      "tamilLabel": "வைஷ்ணவி நகர் எந்த நம்பர்?",
+      "questionEn": "வைஷ்ணவி நகர் எந்த நம்பர்?",
+      "questionTa": "வைஷ்ணவி நகர் எந்த நம்பர்?",
+      "keywords": [
+        "வைஷ்ணவி",
+        "நம்பர்"
+      ],
+      "answerEn": "Vaishnavi Nagar is stop number 4.",
+      "answerTa": "4-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-09",
+      "default": false,
+      "shortLabel": "திருமுல்லைவாயல் 40H-ல இருக்கா?",
+      "tamilLabel": "திருமுல்லைவாயல் 40H-ல இருக்கா?",
+      "questionEn": "திருமுல்லைவாயல் 40H-ல இருக்கா?",
+      "questionTa": "திருமுல்லைவாயல் 40H-ல இருக்கா?",
+      "keywords": [
+        "திருமுல்லைவாயல்",
+        "இருக்கா"
+      ],
+      "answerEn": "Yes, Thirumullaivoyal is stop 5.",
+      "answerTa": "ஆமா, 5-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-10",
+      "default": false,
+      "shortLabel": "அம்பத்தூர் OT பஸ் ஸ்டாண்ட் எந்த நம்பர்?",
+      "tamilLabel": "அம்பத்தூர் OT பஸ் ஸ்டாண்ட் எந்த நம்பர்?",
+      "questionEn": "அம்பத்தூர் OT பஸ் ஸ்டாண்ட் எந்த நம்பர்?",
+      "questionTa": "அம்பத்தூர் OT பஸ் ஸ்டாண்ட் எந்த நம்பர்?",
+      "keywords": [
+        "ot",
+        "ஸ்டாண்ட்"
+      ],
+      "answerEn": "Ambattur OT Bus Stand is stop number 6.",
+      "answerTa": "6-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-11",
+      "default": false,
+      "shortLabel": "கனரா பேங்க் எந்த நம்பர்?",
+      "tamilLabel": "கனரா பேங்க் எந்த நம்பர்?",
+      "questionEn": "கனரா பேங்க் எந்த நம்பர்?",
+      "questionTa": "கனரா பேங்க் எந்த நம்பர்?",
+      "keywords": [
+        "கனரா",
+        "பேங்க்"
+      ],
+      "answerEn": "Canara Bank is stop number 7.",
+      "answerTa": "7-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-12",
+      "default": false,
+      "shortLabel": "டன்லப் எந்த நம்பர்?",
+      "tamilLabel": "டன்லப் எந்த நம்பர்?",
+      "questionEn": "டன்லப் எந்த நம்பர்?",
+      "questionTa": "டன்லப் எந்த நம்பர்?",
+      "keywords": [
+        "டன்லப்",
+        "நம்பர்"
+      ],
+      "answerEn": "Dunlop is stop number 8.",
+      "answerTa": "8-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-13",
+      "default": false,
+      "shortLabel": "டெலிபோன் எக்சேஞ்ச் எந்த நம்பர்?",
+      "tamilLabel": "டெலிபோன் எக்சேஞ்ச் எந்த நம்பர்?",
+      "questionEn": "டெலிபோன் எக்சேஞ்ச் எந்த நம்பர்?",
+      "questionTa": "டெலிபோன் எக்சேஞ்ச் எந்த நம்பர்?",
+      "keywords": [
+        "டெலிபோன்",
+        "எக்சேஞ்ச்"
+      ],
+      "answerEn": "Telephone Exchange is stop number 9.",
+      "answerTa": "9-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-14",
+      "default": false,
+      "shortLabel": "அம்பத்தூர் இண்டஸ்ட்ரியல் எஸ்டேட் எந்த நம்பர்?",
+      "tamilLabel": "அம்பத்தூர் இண்டஸ்ட்ரியல் எஸ்டேட் எந்த நம்பர்?",
+      "questionEn": "அம்பத்தூர் இண்டஸ்ட்ரியல் எஸ்டேட் எந்த நம்பர்?",
+      "questionTa": "அம்பத்தூர் இண்டஸ்ட்ரியல் எஸ்டேட் எந்த நம்பர்?",
+      "keywords": [
+        "இண்டஸ்ட்ரியல்",
+        "எஸ்டேட்"
+      ],
+      "answerEn": "Ambattur Industrial Estate is stop number 10.",
+      "answerTa": "10-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-15",
+      "default": false,
+      "shortLabel": "அண்ணா நகர் வெஸ்ட் டிப்போ எந்த நம்பர்?",
+      "tamilLabel": "அண்ணா நகர் வெஸ்ட் டிப்போ எந்த நம்பர்?",
+      "questionEn": "அண்ணா நகர் வெஸ்ட் டிப்போ எந்த நம்பர்?",
+      "questionTa": "அண்ணா நகர் வெஸ்ட் டிப்போ எந்த நம்பர்?",
+      "keywords": [
+        "வெஸ்ட்",
+        "டிப்போ"
+      ],
+      "answerEn": "Anna Nagar West Depot is stop number 13.",
+      "answerTa": "13-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-16",
+      "default": false,
+      "shortLabel": "12th மெயின் ரோடு எந்த நம்பர்?",
+      "tamilLabel": "12th மெயின் ரோடு எந்த நம்பர்?",
+      "questionEn": "12th மெயின் ரோடு எந்த நம்பர்?",
+      "questionTa": "12th மெயின் ரோடு எந்த நம்பர்?",
+      "keywords": [
+        "12th",
+        "மெயின்"
+      ],
+      "answerEn": "12th Main Road is stop number 15.",
+      "answerTa": "15-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-17",
+      "default": false,
+      "shortLabel": "ப்ளூ ஸ்டார் நிக்குமா?",
+      "tamilLabel": "ப்ளூ ஸ்டார் நிக்குமா?",
+      "questionEn": "ப்ளூ ஸ்டார் நிக்குமா?",
+      "questionTa": "ப்ளூ ஸ்டார் நிக்குமா?",
+      "keywords": [
+        "ப்ளூ",
+        "நிக்குமா"
+      ],
+      "answerEn": "Yes, Blue Star is stop 16.",
+      "answerTa": "ஆமா, 16-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-18",
+      "default": false,
+      "shortLabel": "அண்ணா ஆர்ச் எந்த நம்பர்?",
+      "tamilLabel": "அண்ணா ஆர்ச் எந்த நம்பர்?",
+      "questionEn": "அண்ணா ஆர்ச் எந்த நம்பர்?",
+      "questionTa": "அண்ணா ஆர்ச் எந்த நம்பர்?",
+      "keywords": [
+        "ஆர்ச்",
+        "நம்பர்"
+      ],
+      "answerEn": "Anna Arch is stop number 18.",
+      "answerTa": "18-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-19",
+      "default": false,
+      "shortLabel": "மேத்தா நகர் எந்த நம்பர்?",
+      "tamilLabel": "மேத்தா நகர் எந்த நம்பர்?",
+      "questionEn": "மேத்தா நகர் எந்த நம்பர்?",
+      "questionTa": "மேத்தா நகர் எந்த நம்பர்?",
+      "keywords": [
+        "மேத்தா",
+        "நம்பர்"
+      ],
+      "answerEn": "Metha Nagar is stop number 19.",
+      "answerTa": "19-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-20",
+      "default": false,
+      "shortLabel": "நுங்கம்பாக்கம் ரயில் நிலையம் 40H-ல இருக்கா?",
+      "tamilLabel": "நுங்கம்பாக்கம் ரயில் நிலையம் 40H-ல இருக்கா?",
+      "questionEn": "நுங்கம்பாக்கம் ரயில் நிலையம் 40H-ல இருக்கா?",
+      "questionTa": "நுங்கம்பாக்கம் ரயில் நிலையம் 40H-ல இருக்கா?",
+      "keywords": [
+        "நுங்கம்பாக்கம்",
+        "ரயில்"
+      ],
+      "answerEn": "Yes, Nungambakkam Railway Station is stop 20.",
+      "answerTa": "ஆமா, 20-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-21",
+      "default": false,
+      "shortLabel": "லயோலா காலேஜ் எந்த நம்பர்?",
+      "tamilLabel": "லயோலா காலேஜ் எந்த நம்பர்?",
+      "questionEn": "லயோலா காலேஜ் எந்த நம்பர்?",
+      "questionTa": "லயோலா காலேஜ் எந்த நம்பர்?",
+      "keywords": [
+        "லயோலா",
+        "நம்பர்"
+      ],
+      "answerEn": "Loyala College is stop number 21.",
+      "answerTa": "21-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-22",
+      "default": false,
+      "shortLabel": "LIC ஸ்டாப்பு இருக்கா?",
+      "tamilLabel": "LIC ஸ்டாப்பு இருக்கா?",
+      "questionEn": "LIC ஸ்டாப்பு இருக்கா?",
+      "questionTa": "LIC ஸ்டாப்பு இருக்கா?",
+      "keywords": [
+        "lic",
+        "இருக்கா"
+      ],
+      "answerEn": "Yes, LIC is stop 27.",
+      "answerTa": "ஆமா, 27-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-23",
+      "default": false,
+      "shortLabel": "சாந்தி தியேட்டர் எந்த நம்பர்?",
+      "tamilLabel": "சாந்தி தியேட்டர் எந்த நம்பர்?",
+      "questionEn": "சாந்தி தியேட்டர் எந்த நம்பர்?",
+      "questionTa": "சாந்தி தியேட்டர் எந்த நம்பர்?",
+      "keywords": [
+        "சாந்தி",
+        "தியேட்டர்"
+      ],
+      "answerEn": "Shanthi Theatre is stop number 28.",
+      "answerTa": "28-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-24",
+      "default": false,
+      "shortLabel": "D1 போலீஸ் ஸ்டேஷன் எந்த நம்பர்?",
+      "tamilLabel": "D1 போலீஸ் ஸ்டேஷன் எந்த நம்பர்?",
+      "questionEn": "D1 போலீஸ் ஸ்டேஷன் எந்த நம்பர்?",
+      "questionTa": "D1 போலீஸ் ஸ்டேஷன் எந்த நம்பர்?",
+      "keywords": [
+        "d1",
+        "போலீஸ்"
+      ],
+      "answerEn": "D1 Police Station is stop number 29.",
+      "answerTa": "29-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-25",
+      "default": false,
+      "shortLabel": "திருவல்லிக்கேணி நிக்குமா?",
+      "tamilLabel": "திருவல்லிக்கேணி நிக்குமா?",
+      "questionEn": "திருவல்லிக்கேணி நிக்குமா?",
+      "questionTa": "திருவல்லிக்கேணி நிக்குமா?",
+      "keywords": [
+        "திருவல்லிக்கேணி",
+        "நிக்குமா"
+      ],
+      "answerEn": "Yes, Triplicane is stop 32.",
+      "answerTa": "ஆமா, 32-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-26",
+      "default": false,
+      "shortLabel": "40H-ல எத்தனை காலேஜ் ஸ்டாப்பு இருக்கு?",
+      "tamilLabel": "40H-ல எத்தனை காலேஜ் ஸ்டாப்பு இருக்கு?",
+      "questionEn": "40H-ல எத்தனை காலேஜ் ஸ்டாப்பு இருக்கு?",
+      "questionTa": "40H-ல எத்தனை காலேஜ் ஸ்டாப்பு இருக்கு?",
+      "keywords": [
+        "காலேஜ்",
+        "எத்தனை"
+      ],
+      "answerEn": "There are 5 college stops: Loyala College, Womens Christian College, Ethiraj College, Quaid E Millath Arts College, and Kannagi Statue / Presidency College.",
+      "answerTa": "5 காலேஜ் ஸ்டாப்பு இருக்கு: லயோலா, வுமன்ஸ் கிறிஸ்டியன், எத்திராஜ், குவைட் இ மில்லத் ஆர்ட்ஸ், கண்ணகி சிலை / பிரசிடென்சி கல்லூரி."
+    },
+    {
+      "id": "extra-27",
+      "default": false,
+      "shortLabel": "ஆஸ்பத்திரி ஸ்டாப்பு இருக்கா?",
+      "tamilLabel": "ஆஸ்பத்திரி ஸ்டாப்பு இருக்கா?",
+      "questionEn": "ஆஸ்பத்திரி ஸ்டாப்பு இருக்கா?",
+      "questionTa": "ஆஸ்பத்திரி ஸ்டாப்பு இருக்கா?",
+      "keywords": [
+        "ஆஸ்பத்திரி",
+        "இருக்கா"
+      ],
+      "answerEn": "Yes, Gosha or Kasthuribai Hospital is stop 31.",
+      "answerTa": "ஆமா, கோஷா அல்லது கஸ்தூரிபாய் மருத்துவமனை, 31-வது ஸ்டாப்பு."
+    },
+    {
+      "id": "extra-28",
+      "default": false,
+      "shortLabel": "அப்போலோ ஆஸ்பத்திரி நிக்குமா?",
+      "tamilLabel": "அப்போலோ ஆஸ்பத்திரி நிக்குமா?",
+      "questionEn": "அப்போலோ ஆஸ்பத்திரி நிக்குமா?",
+      "questionTa": "அப்போலோ ஆஸ்பத்திரி நிக்குமா?",
+      "keywords": [
+        "அப்போலோ",
+        "ஆஸ்பத்திரி"
+      ],
+      "answerEn": "Apollo is not one of the 36 stops on the 40H list. Please check at the stop before boarding.",
+      "answerTa": "அப்போலோ பேர் நம்ம 36 ஸ்டாப்பு லிஸ்ட்ல இல்ல. பஸ் ஏறுறதுக்கு முன்னாடி ஸ்டாப்புல கேட்டுக்கோங்க."
+    },
+    {
+      "id": "extra-29",
+      "default": false,
+      "shortLabel": "மெரினா பீச்சுக்கு அப்புறம் என்ன ஸ்டாப்பு?",
+      "tamilLabel": "மெரினா பீச்சுக்கு அப்புறம் என்ன ஸ்டாப்பு?",
+      "questionEn": "மெரினா பீச்சுக்கு அப்புறம் என்ன ஸ்டாப்பு?",
+      "questionTa": "மெரினா பீச்சுக்கு அப்புறம் என்ன ஸ்டாப்பு?",
+      "keywords": [
+        "அப்புறம்",
+        "பீச்சுக்கு"
+      ],
+      "answerEn": "After Marina Beach comes Madras University (stop 35), then Anna Square (stop 36).",
+      "answerTa": "மெட்ராஸ் யூனிவர்சிட்டி (35), அப்புறம் அண்ணா சதுக்கம் (36)."
+    }
+  ]
+}
